@@ -1,0 +1,866 @@
+/* Reset & Base Styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Arvo', serif;
+  background-color: #fff8e7;
+  color: #231800;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  word-spacing: 0.03em;
+}
+
+body.page-index,
+body.page-artwork {
+  background-color: #fff8e7;
+  color: #231800;
+}
+
+body.page-design,
+body.page-zine {
+  background-color: #f2f2e0;
+  color: #1e1e06;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* -------------------------------------------------------------
+   HEADER & NAVIGATION
+------------------------------------------------------------- */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 48px 56px;
+}
+
+/* Keep main page headline + nav on one top row on non-zine pages */
+body:not(.page-zine) .site-header {
+  align-items: baseline;
+  gap: 16px;
+}
+
+body:not(.page-zine) .brand-block {
+  min-width: 0;
+}
+
+body:not(.page-zine) .brand-title,
+body:not(.page-zine) .page-title {
+  min-width: 0;
+  white-space: nowrap;
+  font-size: clamp(1.35rem, 5vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.page-zine .site-header {
+  flex-direction: column-reverse;
+  align-items: stretch;
+  gap: 24px;
+}
+
+.page-zine .top-right-nav {
+  align-self: flex-end;
+  padding-top: 0;
+}
+
+.brand-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.brand-title {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.brand-sublabel {
+  font-size: 0.95rem;
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+.brand-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 1.75rem;
+  font-weight: 400;
+}
+
+.brand-nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.link-design:hover {
+  color: #d3d32a;
+}
+
+.link-artwork:hover {
+  color: #ffb916;
+}
+
+.top-right-nav {
+  font-family: 'Arvo', serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+  padding-top: 8px;
+}
+
+.top-right-nav a,
+.top-right-nav button {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.top-right-nav a:hover,
+.top-right-nav button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Non-index top-right nav hovers */
+body:not(.page-index) .top-right-nav a:hover,
+body:not(.page-index) .top-right-nav button:hover {
+  color: #d3d32a;
+}
+
+/* Bright yellow hover on artwork.html nav */
+body.page-artwork .top-right-nav a:hover,
+body.page-artwork .top-right-nav button:hover {
+  color: #ffb916;
+}
+
+/* -------------------------------------------------------------
+   ABOUT SLIDE-OUT DRAWER (#F8F8DD)
+------------------------------------------------------------- */
+.about-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 50vw;
+  height: 100vh;
+  background-color: #F8F8DD;
+  color: #231800;
+  padding: 48px 56px;
+  z-index: 1000;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  overflow-y: auto;
+  border-left: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.about-drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.drawer-header h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.close-drawer {
+  font-size: 1.5rem;
+  line-height: 1;
+  padding: 4px 8px;
+}
+
+.drawer-content p {
+  margin-bottom: 20px;
+  font-size: 1rem;
+  max-width: 480px;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  z-index: 999;
+}
+
+.drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* -------------------------------------------------------------
+   ARTWORK PAGE: FILTER CONTROLS + TRUE MASONRY COLUMNS
+------------------------------------------------------------- */
+.artwork-main {
+  padding: 12px 56px 80px 56px;
+}
+
+.artwork-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.filter-btn {
+  font-size: 0.9rem;
+  font-weight: 400;
+  padding: 6px 14px;
+  border: 1px solid rgba(35, 24, 0, 0.25);
+  border-radius: 2px;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: #231800;
+  background-color: rgba(255, 185, 22, 0.16);
+}
+
+.filter-btn.active {
+  background-color: #231800;
+  color: #fff8e7;
+  border-color: #231800;
+}
+
+.artwork-masonry {
+  column-count: 3;
+  column-gap: 32px;
+}
+
+.artwork-item {
+  break-inside: avoid;
+  margin-bottom: 32px;
+  cursor: pointer;
+}
+
+.artwork-item.is-hidden {
+  display: none;
+}
+
+.artwork-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 1024px) {
+  .artwork-masonry {
+    column-count: 2;
+    column-gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .artwork-main {
+    padding: 12px 24px 60px 24px;
+  }
+  .artwork-masonry {
+    column-count: 1;
+    gap: 24px;
+  }
+  .artwork-item {
+    margin-bottom: 24px;
+  }
+}
+
+/* -------------------------------------------------------------
+   GRAPHIC DESIGN PAGE: HORIZONTAL SCROLL + ARROW CONTROLS
+------------------------------------------------------------- */
+.design-main {
+  padding: 20px 56px 80px 56px;
+}
+
+.design-section {
+  margin-bottom: 64px;
+}
+
+.design-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 20px;
+}
+
+.design-section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.section-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.scroll-arrow-btn {
+  font-size: 1rem;
+  padding: 4px 10px;
+  border: 1px solid #cccccc;
+  background-color: transparent;
+  color: inherit;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+/* Carousel arrows: fill the square box background on hover rather than tinting text/border */
+.scroll-arrow-btn:not(:disabled):hover {
+  background-color: #d3d32a;
+  border-color: #d3d32a;
+  color: #1e1e06;
+}
+
+/* On Artwork / warm-ink pages, keep carousel fill high-contrast against #231800 ink */
+body.page-artwork .scroll-arrow-btn:not(:disabled):hover {
+  background-color: #ffb916;
+  border-color: #ffb916;
+  color: #231800;
+}
+
+/* Dimmed state when a carousel arrow cannot scroll further */
+.scroll-arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+
+.scroll-row {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 8px;
+  -webkit-overflow-scrolling: touch;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scroll-row::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll-row {
+  cursor: grab;
+}
+
+.scroll-row.is-dragging,
+.scroll-row.is-coasting {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.scroll-row.is-dragging a,
+.scroll-row.is-dragging img {
+  pointer-events: none;
+}
+
+.design-card {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.design-card img {
+  display: block;
+  width: auto;
+}
+
+.zine-card {
+  width: 260px;
+}
+
+.zine-card img {
+  width: 260px;
+  height: 320px;
+  object-fit: cover;
+}
+
+.zine-subhead {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  font-weight: 400;
+  transition: transform 0.25s ease;
+}
+
+.zine-card:hover .zine-subhead {
+  transform: translateX(6px);
+}
+
+/* Subtle arrow indicator on Zine cards that navigate to a project page */
+.zine-card a .zine-subhead::after {
+  content: " \2192";
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.zine-card a:hover .zine-subhead::after {
+  transform: translateX(4px);
+}
+
+.poster-card img {
+  height: 380px;
+  width: auto;
+}
+
+.misc-card img {
+  height: 240px;
+  width: auto;
+}
+
+/* -------------------------------------------------------------
+   ZINE PROFILE PAGES
+------------------------------------------------------------- */
+.project-main {
+  padding: 0 56px 80px 56px;
+}
+
+.project-hero {
+  width: 100%;
+  margin-bottom: 28px;
+}
+
+.project-hero img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.project-details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  align-items: stretch;
+}
+
+.project-col {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.project-col-right {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.project-subhead {
+  font-size: .85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+  text-decoration: underline;
+}
+
+.project-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.project-list li {
+  font-style: italic;
+}
+
+.project-divider {
+  border: none;
+  border-top: 1px solid rgba(30, 30, 6, 0.16);
+  margin: 56px 0;
+}
+
+.project-photos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-bottom: 64px;
+}
+
+.project-carousel-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.craft-label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.project-carousel-subhead {
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.45;
+  max-width: 640px;
+}
+
+.project-photo-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: pointer;
+}
+
+.project-caption {
+  margin-top: 12px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  max-width: 52ch;
+}
+
+.project-carousel-section {
+  margin-bottom: 0;
+}
+
+/* Fixed-height, full-width images inside the Zine Results carousels */
+.results-carousel .design-card {
+  width: auto;
+}
+
+.results-carousel .zine-card img {
+  width: auto;
+  max-width: none;
+  height: 320px;
+  object-fit: cover;
+}
+
+.project-results {
+  margin-bottom: 40px;
+}
+
+.project-results-copy {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  max-width: 720px;
+}
+
+.craft-2plus1 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  margin-bottom: 64px;
+}
+
+.craft-card--featured {
+  grid-column: 1 / -1;
+}
+
+.craft-card--featured img {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: pointer;
+}
+
+.craft-card--pair img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .craft-2plus1 {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+
+  .craft-card--featured {
+    grid-column: auto;
+  }
+
+  .craft-card--featured img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* -------------------------------------------------------------
+   LIGHTBOX MODAL & HOVER ZOOM
+------------------------------------------------------------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(254, 254, 250, 0.97);
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  padding: 40px;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox-img {
+  max-width: 80vw;
+  max-height: 78vh;
+  object-fit: contain;
+}
+
+.lightbox-caption {
+  margin-top: 16px;
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 32px;
+  right: 48px;
+  font-size: 1.75rem;
+}
+
+.lightbox-prev,
+.lightbox-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  padding: 16px;
+  transition: color 0.15s ease;
+}
+
+.lightbox-prev {
+  left: 32px;
+}
+
+.lightbox-next {
+  right: 32px;
+}
+
+/* Lightbox prev/next arrows: bright green (#d3d32a) on hover across design & zine pages */
+body.page-design .lightbox-prev:hover,
+body.page-design .lightbox-next:hover,
+body.page-zine .lightbox-prev:hover,
+body.page-zine .lightbox-next:hover {
+  color: #d3d32a;
+}
+
+/* Lightbox zoom cursor & subtle scale hover without washing out colors */
+.lightbox-trigger {
+  cursor: zoom-in;
+}
+
+.project-photo-card,
+.craft-card,
+.artwork-item,
+.design-card {
+  overflow: hidden;
+}
+
+.project-photo-card img,
+.craft-card img,
+.artwork-item img,
+.design-card img {
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.project-photo-card:hover img,
+.craft-card:hover img,
+.artwork-item:hover img,
+.design-card:hover img {
+  opacity: 1;
+  transform: scale(1.015);
+}
+
+/* -------------------------------------------------------------
+   :focus-visible KEYBOARD OUTLINES
+------------------------------------------------------------- */
+a:focus-visible,
+button:focus-visible,
+.lightbox-trigger:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+body.page-index a:focus-visible,
+body.page-index button:focus-visible,
+body.page-artwork a:focus-visible,
+body.page-artwork button:focus-visible,
+body.page-artwork .lightbox-trigger:focus-visible {
+  outline: 2px solid #231800;
+  outline-offset: 4px;
+}
+
+body.page-design a:focus-visible,
+body.page-design button:focus-visible,
+body.page-design .lightbox-trigger:focus-visible,
+body.page-zine a:focus-visible,
+body.page-zine button:focus-visible,
+body.page-zine .lightbox-trigger:focus-visible {
+  outline: 2px solid #1e1e06;
+  outline-offset: 4px;
+}
+
+/* Deter casual drag-and-drop and mobile long-press saving on artwork & zine images */
+.artwork-item img,
+.design-card img,
+.project-hero img,
+.craft-card img,
+.lightbox-img {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* -------------------------------------------------------------
+   FOOTER (NON-INDEX PAGES)
+------------------------------------------------------------- */
+.site-footer {
+  padding: 40px 56px 56px 56px;
+  border-top: 1px solid rgba(35, 24, 0, 0.12);
+}
+
+body.page-design .site-footer,
+body.page-zine .site-footer {
+  border-top-color: rgba(30, 30, 6, 0.14);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 24px;
+  font-size: 0.92rem;
+}
+
+.footer-cta {
+  opacity: 0.85;
+}
+
+.footer-email {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+body.page-artwork .footer-email:hover {
+  color: #ffb916;
+}
+
+body.page-design .footer-email:hover,
+body.page-zine .footer-email:hover {
+  color: #d3d32a;
+}
+
+@media (max-width: 768px) {
+  .site-footer {
+    padding: 32px 24px 48px 24px;
+  }
+}
+
+/* -------------------------------------------------------------
+   MOBILE RESPONSIVENESS
+------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .project-details-grid,
+  .project-photos-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 32px;
+  }
+
+  /* Full-width overview copy matching the hero image width */
+  .project-details-grid .project-col:first-child {
+    grid-column: 1 / -1;
+  }
+
+  /* Contributions: right-aligned up to the horizontal midpoint */
+  .project-details-grid .project-col:nth-child(2) {
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  /* Specs: right-aligned flush with the right page margin */
+  .project-details-grid .project-col:nth-child(3) {
+    text-align: right;
+    align-items: flex-end;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    padding: 32px 24px;
+  }
+  .artwork-main,
+  .design-main,
+  .project-main {
+    padding: 16px 24px 60px 24px;
+  }
+  .artwork-item:nth-child(3n+1),
+  .artwork-item:nth-child(3n+2),
+  .artwork-item:nth-child(3n) {
+    margin-top: 0px;
+  }
+  .about-drawer {
+    width: 85vw;
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 520px) {
+  body:not(.page-zine) .site-header {
+    gap: 10px;
+  }
+
+  body:not(.page-zine) .brand-title,
+  body:not(.page-zine) .page-title {
+    font-size: clamp(1.15rem, 4.8vw, 1.5rem);
+  }
+
+  .top-right-nav {
+    gap: 10px;
+  }
+
+  .top-right-nav a,
+  .top-right-nav button {
+    font-size: 0.78rem;
+  }
+}
